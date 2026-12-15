@@ -277,6 +277,10 @@ body {
   color: #e3e8ef;
   font-size: 17px;
 }
+.card-icon svg {
+  width: 19px;
+  height: 19px;
+}
 .card > strong {
   display: block;
   font-size: 38px;
@@ -413,7 +417,11 @@ body {
   .card {
     height: 112px;
   }
-  .card > strong {
+  .card-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.card > strong {
     font-size: 32px;
   }
   .sliders {
@@ -449,6 +457,11 @@ body {
 .date-icon {
   margin-left: auto;
   pointer-events: none;
+}
+.date-icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
 }
 .inputs .date-field input[type="date"] {
   position: absolute;
