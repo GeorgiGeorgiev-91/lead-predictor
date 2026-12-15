@@ -17,7 +17,6 @@ const translations = {
     usd: "$ US Dollar",
     eur: "€ Euro",
     gbp: "£ British Pound",
-    bgn: "лв Bulgarian Lev",
     currency: "Currency",
     start: "Campaign Start",
     end: "Campaign End",
@@ -39,7 +38,6 @@ const translations = {
     usd: "$ Американски долар",
     eur: "€ Евро",
     gbp: "£ Британска лира",
-    bgn: "лв Български лев",
     currency: "Валута",
     start: "Начало на кампанията",
     end: "Край на кампанията",
@@ -61,7 +59,6 @@ const translations = {
     usd: "$ US Dollar",
     eur: "€ Euro",
     gbp: "£ Britisches Pfund",
-    bgn: "лв Bulgarischer Lew",
     currency: "Währung",
     start: "Kampagnenstart",
     end: "Kampagnenende",
@@ -82,7 +79,6 @@ const translations = {
     usd: "$ Dollar américain",
     eur: "€ Euro",
     gbp: "£ Livre sterling",
-    bgn: "лв Lev bulgare",
     currency: "Devise",
     start: "Début de la campagne",
     end: "Fin de la campagne",
@@ -134,7 +130,7 @@ function update() {
     .querySelectorAll(".currency-symbol")
     .forEach(
       (el) =>
-        (el.textContent = { USD: "$", EUR: "€", GBP: "£", BGN: "лв" }[
+        (el.textContent = { USD: "$", EUR: "€", GBP: "£" }[
           $("currency").value
         ]),
     );
