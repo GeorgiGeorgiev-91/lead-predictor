@@ -121,10 +121,11 @@ body {
 }
 .chart-wrap {
   min-width: 0;
-  overflow-x: auto;
+  overflow-x: clip;
 }
 .chart {
-  min-width: 390px;
+  min-width: 0;
+  width: 100%;
   height: 382px;
   position: relative;
   padding: 0 0 30px 26px;
@@ -477,4 +478,21 @@ body {
   width: 100%;
   height: 100%;
   cursor: pointer;
+}
+
+/* Tick marks stay fixed while labels are positioned within the chart. */
+.ticks > .tick {
+  position: absolute;
+  transform: none;
+}
+.ticks > .tick::before {
+  left: 0;
+}
+.ticks .tick-label {
+  position: absolute;
+  transform: none;
+  white-space: nowrap;
+}
+.ticks .tick-label::before {
+  content: none;
 }
