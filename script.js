@@ -24,6 +24,7 @@ const translations = {
     leadRate: "Lead Response Rate",
     prospectRate: "Prospect Response Rate",
     month: "Month",
+    months: "Months",
     people: "people",
     invalid:
       "Enter valid dates, a positive order value, and response rates above zero.",
@@ -34,21 +35,44 @@ const translations = {
     end: "Край на кампанията",
     revenue: "Общ приход",
     order: "Средна стойност на поръчка",
-    prospects: "Потенциални клиенти",
-    leads: "Лийдове",
+    prospects: "Контакти",
+    leads: "Потенциални клиенти",
     customers: "Клиенти",
-    leadRate: "Процент на реализация на лийдове",
-    prospectRate: "Процент на отговор",
+    leadRate: "Процент на отговорите от потенциални клиенти",
+    prospectRate: "Процент на отговорите от контакти",
     month: "Месец",
+    months: "Месеци",
     people: "души",
     invalid:
       "Въведете валидни дати, положителна стойност на поръчката и проценти над нула.",
   },
 };
 
+function formatDate(value, language) {
+  if (!value) return "DD-MMM-YYYY";
+
+  const [year, month, day] = value.split("-");
+  const date = new Date(Number(year), Number(month) - 1, Number(day));
+  const bulgarianMonths = [
+    "яну", "фев", "мар", "апр", "май", "юни",
+    "юли", "авг", "сеп", "окт", "ное", "дек",
+  ];
+  const monthName = language === "bg"
+    ? bulgarianMonths[date.getMonth()]
+    : new Intl.DateTimeFormat(language, { month: "short" })
+        .format(date)
+        .replace(/\.$/, "");
+
+  return `${day}-${monthName}-${year}`;
+}
+
 function update() {
   const t = translations[$("language").value];
   document.documentElement.lang = $("language").value;
+
+  for (const id of ["start", "end"]) {
+    $(id + "-display").textContent = formatDate($(id).value, $("language").value);
+  }
 
   document
     .querySelectorAll("[data-i18n]")
@@ -131,11 +155,21 @@ function update() {
 
   const axis = document.createElement("span");
   axis.className = "axis-title";
-  axis.textContent = t.month;
+  axis.textContent = t.months;
   chart.append(axis);
+
+  // Choose rounded tick intervals while keeping the final bar at the chart edge.
+  const roughStep = Math.max(1, prospects / 6);
+  const magnitude = 10 ** Math.floor(Math.log10(roughStep));
+  const normalizedStep = roughStep / magnitude;
+  const niceStep =
+    (normalizedStep < 2 ? 1 : normalizedStep < 5 ? 2 : 5) *
+    magnitude;
+  const chartMaximum = Math.max(1, prospects);
 
   const plot = document.createElement("div");
   plot.className = "plot";
+  plot.style.setProperty("--grid-spacing", `${(niceStep / chartMaximum) * 100}%`);
 
   if (months > 8) {
     plot.style.height = months * 55 + "px";
@@ -158,7 +192,7 @@ function update() {
       `${t.month} ${i}: ${t.prospects} ${values[0]}, ${t.leads} ${values[1]}, ${t.customers} ${values[2]}`,
     );
 
-    row.innerHTML = `<span class="month-label">${i}</span><div class="bars"><span class="bar" style="width:${(i / months) * 100}%"></span><span class="bar lead-bar" style="width:${prospects ? (values[1] / prospects) * 100 : 0}%"></span><span class="bar customer-bar" style="width:${prospects ? (values[2] / prospects) * 100 : 0}%"></span></div><div class="tooltip">${t.month} #${i}<br>${t.prospects}: ${values[0]}<br>${t.leads}: ${values[1]}<br>${t.customers}: ${values[2]}</div>`;
+    row.innerHTML = `<span class="month-label">${i}</span><div class="bars"><span class="bar" style="width:${(values[0] / chartMaximum) * 100}%"></span><span class="bar lead-bar" style="width:${(values[1] / chartMaximum) * 100}%"></span><span class="bar customer-bar" style="width:${(values[2] / chartMaximum) * 100}%"></span></div><div class="tooltip">${t.month} #${i}<br>${t.prospects}: ${values[0]}<br>${t.leads}: ${values[1]}<br>${t.customers}: ${values[2]}</div>`;
     plot.append(row);
   }
 
@@ -167,9 +201,10 @@ function update() {
   const ticks = document.createElement("div");
   ticks.className = "ticks";
 
-  for (let i = 0; i <= 6; i++) {
+  for (let i = 0; i * niceStep <= chartMaximum; i++) {
     const tick = document.createElement("span");
-    tick.textContent = Math.round((prospects * i) / 6) + " " + t.people;
+    tick.textContent = (niceStep * i).toLocaleString($("language").value) + " " + t.people;
+    tick.style.left = `${((niceStep * i) / chartMaximum) * 100}%`;
     ticks.append(tick);
   }
 
