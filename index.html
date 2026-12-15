@@ -1,40 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lead Predictor</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="dashboard">
-    <aside class="sidebar">
-      <div class="brand"><span class="brand-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v4l-7 7v5l-4 2v-7L3 8z"/></svg></span><span><strong>Lead</strong>Predictor</span></div>
-      <section class="panel inputs" aria-label="Campaign settings">
-        <label><span>Language</span><select id="language"><option value="en">🇺🇸 &nbsp;English</option><option value="bg">🇧🇬 &nbsp;Български</option></select></label>
-        <label><span data-i18n="currency">Currency</span><select id="currency"><option value="USD">$ &nbsp;US Dollar</option><option value="EUR">€ &nbsp;Euro</option><option value="GBP">£ &nbsp;British Pound</option><option value="BGN">лв &nbsp;Bulgarian Lev</option></select></label>
-        <label><span data-i18n="start">Campaign Start</span><input id="start" type="date" value="2026-05-08"></label>
-        <label><span data-i18n="end">Campaign End</span><input id="end" type="date" value="2026-11-04"></label>
-        <label><span data-i18n="revenue">Total Revenue</span><span class="money"><span class="currency-symbol">$</span><input id="revenue" type="number" min="0" step="any" value="10000"></span></label>
-        <label><span data-i18n="order">Avg. Order Value</span><span class="money"><span class="currency-symbol">$</span><input id="order" type="number" min="0" step="any" value="1000"></span></label>
-        <p id="error" class="error" role="status" hidden></p>
-      </section>
-    </aside>
-    <div class="content">
-      <section class="panel overview" aria-label="Campaign forecast">
-        <div class="chart-wrap"><div id="chart" class="chart" aria-label="Cumulative monthly campaign forecast"></div></div>
-        <div class="cards">
-          <article class="card prospects"><div class="card-head"><div><span class="card-icon">▣</span><span data-i18n="prospects">Prospects</span></div><b>100%</b></div><strong id="prospects-value">125</strong><div class="progress"><span id="prospects-progress"></span></div></article>
-          <article class="card leads"><div class="card-head"><div><span class="card-icon">♟</span><span data-i18n="leads">Leads</span></div><b id="leads-percent">20%</b></div><strong id="leads-value">25</strong><div class="progress"><span id="leads-progress"></span></div></article>
-          <article class="card customers"><div class="card-head"><div><span class="card-icon">🏆</span><span data-i18n="customers">Customers</span></div><b id="customers-percent">8%</b></div><strong id="customers-value">10</strong><div class="progress"><span id="customers-progress"></span></div></article>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lead Predictor</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="dashboard">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 4h18v4l-7 7v5l-4 2v-7L3 8z" />
+            </svg>
+          </span>
+          <span><strong>Lead</strong>Predictor</span>
         </div>
-      </section>
-      <section class="panel sliders" aria-label="Response rates">
-        <label><span data-i18n="leadRate">Lead Response Rate</span><input id="lead-rate" type="range" min="0" max="100" value="40" step="1"><output id="lead-output">40.00%</output></label>
-        <label><span data-i18n="prospectRate">Prospect Response Rate</span><input id="prospect-rate" type="range" min="0" max="100" value="20" step="1"><output id="prospect-output">20.00%</output></label>
-      </section>
-    </div>
-  </main>
-  <script src="script.js"></script>
-</body>
+        <section class="panel inputs" aria-label="Campaign settings">
+          <label>
+            <span>Language</span>
+            <select id="language">
+              <option value="en">🇺🇸 &nbsp;English</option>
+              <option value="bg">🇧🇬 &nbsp;Български</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="currency">Currency</span>
+            <select id="currency">
+              <option value="USD">$ &nbsp;US Dollar</option>
+              <option value="EUR">€ &nbsp;Euro</option>
+              <option value="GBP">£ &nbsp;British Pound</option>
+              <option value="BGN">лв &nbsp;Bulgarian Lev</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="start">Campaign Start</span>
+            <input id="start" type="date" value="2026-05-08" />
+          </label>
+          <label>
+            <span data-i18n="end">Campaign End</span>
+            <input id="end" type="date" value="2026-11-04" />
+          </label>
+          <label>
+            <span data-i18n="revenue">Total Revenue</span>
+            <span class="money">
+              <span class="currency-symbol">$</span>
+              <input
+                id="revenue"
+                type="number"
+                min="0"
+                step="any"
+                value="10000"
+              />
+            </span>
+          </label>
+          <label>
+            <span data-i18n="order">Avg. Order Value</span>
+            <span class="money">
+              <span class="currency-symbol">$</span>
+              <input id="order" type="number" min="0" step="any" value="1000" />
+            </span>
+          </label>
+          <p id="error" class="error" role="status" hidden></p>
+        </section>
+      </aside>
+      <div class="content">
+        <section class="panel overview" aria-label="Campaign forecast">
+          <div class="chart-wrap">
+            <div
+              id="chart"
+              class="chart"
+              aria-label="Cumulative monthly campaign forecast"
+            ></div>
+          </div>
+          <div class="cards">
+            <article class="card prospects">
+              <div class="card-head">
+                <div>
+                  <span class="card-icon">▣</span>
+                  <span data-i18n="prospects">Prospects</span>
+                </div>
+                <b>100%</b>
+              </div>
+              <strong id="prospects-value">125</strong>
+              <div class="progress"><span id="prospects-progress"></span></div>
+            </article>
+            <article class="card leads">
+              <div class="card-head">
+                <div>
+                  <span class="card-icon">♟</span>
+                  <span data-i18n="leads">Leads</span>
+                </div>
+                <b id="leads-percent">20%</b>
+              </div>
+              <strong id="leads-value">25</strong>
+              <div class="progress"><span id="leads-progress"></span></div>
+            </article>
+            <article class="card customers">
+              <div class="card-head">
+                <div>
+                  <span class="card-icon">🏆</span>
+                  <span data-i18n="customers">Customers</span>
+                </div>
+                <b id="customers-percent">8%</b>
+              </div>
+              <strong id="customers-value">10</strong>
+              <div class="progress"><span id="customers-progress"></span></div>
+            </article>
+          </div>
+        </section>
+        <section class="panel sliders" aria-label="Response rates">
+          <label>
+            <span data-i18n="leadRate">Lead Response Rate</span>
+            <input
+              id="lead-rate"
+              type="range"
+              min="0"
+              max="100"
+              value="40"
+              step="1"
+            />
+            <output id="lead-output">40.00%</output>
+          </label>
+          <label>
+            <span data-i18n="prospectRate">Prospect Response Rate</span>
+            <input
+              id="prospect-rate"
+              type="range"
+              min="0"
+              max="100"
+              value="20"
+              step="1"
+            />
+            <output id="prospect-output">20.00%</output>
+          </label>
+        </section>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
 </html>
