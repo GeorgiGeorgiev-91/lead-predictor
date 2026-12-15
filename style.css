@@ -3,14 +3,16 @@
 }
 :root {
   font-family: Arial, Helvetica, sans-serif;
-  color: #c5ccd7;
-  background: #172233;
-  color-scheme: dark;
+  color: #25314b;
+  background: #fff2aa;
+  color-scheme: light;
 }
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(125deg, #141f30, #1b2739);
+  background: radial-gradient(circle at 8% 8%, #ff8cc6 0, transparent 30%),
+    radial-gradient(circle at 90% 15%, #7de8f4 0, transparent 32%),
+    linear-gradient(135deg, #fff1a8, #d6f7a5 55%, #ffc0d9);
 }
 .dashboard {
   display: grid;
@@ -25,32 +27,32 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 7px;
-  color: #c3cbd7;
+  color: #37317c;
   font-size: 34px;
   letter-spacing: -1px;
   white-space: nowrap;
 }
 .brand strong {
-  color: #53647a;
+  color: #e12f76;
   font-weight: 700;
 }
 .brand-icon {
   width: 37px;
   height: 37px;
   border-radius: 6px;
-  background: #c5cfdb;
+  background: linear-gradient(135deg, #ffdb39, #ff7195);
   display: grid;
   place-items: center;
 }
 .brand-icon svg {
   width: 27px;
-  fill: #52647a;
+  fill: #542778;
 }
 .panel {
-  background: rgba(30, 41, 58, 0.65);
-  border: 1px solid #2c394c;
+  background: rgba(255, 255, 255, 0.88);
+  border: 2px solid #ff93b9;
   border-radius: 16px;
-  box-shadow: 0 10px 24px #101a2a19;
+  box-shadow: 0 10px 24px #a95e8a30;
 }
 .inputs {
   padding: 27px 24px 32px;
@@ -71,17 +73,17 @@ body {
 .inputs select {
   width: 100%;
   height: 46px;
-  border: 1px solid #48566b;
+  border: 2px solid #92d8d1;
   border-radius: 8px;
-  background: #293547;
-  color: #f2f4f8;
+  background: #f2fffc;
+  color: #25314b;
   padding: 0 14px;
   font: 14px Arial;
   outline: none;
 }
 .inputs input:focus,
 .inputs select:focus {
-  border-color: #aab8ca;
+  border-color: #ed4896;
 }
 .inputs input[type="date"] {
   font-family: Arial;
@@ -97,11 +99,11 @@ body {
   position: absolute;
   top: 14px;
   left: 16px;
-  color: #718096;
+  color: #477a78;
   font-size: 14px;
 }
 .error {
-  color: #ffc0bf;
+  color: #b72c42;
   font-size: 13px;
   line-height: 1.4;
   margin: 0;
@@ -137,23 +139,23 @@ body {
   justify-content: space-around;
   background: repeating-linear-gradient(
     to right,
-    #ffffff16 0 1px,
+    #57539b30 0 1px,
     transparent 1px var(--grid-spacing)
   );
-  border-bottom: 1px solid #687487;
+  border-bottom: 1px solid #8a88a9;
 }
 .chart-row {
   height: 16.666%;
   position: relative;
   display: flex;
   align-items: center;
-  border-top: 1px solid #ffffff0d;
+  border-top: 1px solid #57539b18;
 }
 .month-label {
   position: absolute;
   right: calc(100% + 7px);
   font-size: 10px;
-  color: #f0f3f8;
+  color: #34415b;
 }
 .month-label::after {
   content: "";
@@ -173,15 +175,15 @@ body {
   left: 0;
   top: 0;
   height: 100%;
-  background: #697585;
+  background: #19aee5;
 }
 .bar.lead-bar {
-  background: #8995a5;
+  background: #70d641;
   height: 82%;
   top: 9%;
 }
 .bar.customer-bar {
-  background: #bec7d2;
+  background: #ff6b74;
   height: 70%;
   top: 15%;
 }
@@ -195,8 +197,8 @@ body {
   z-index: 2;
   left: 26%;
   top: 0;
-  background: #687586;
-  border: 1px solid #c0c9d4;
+  background: #44346d;
+  border: 1px solid #ed89bf;
   color: white;
   font-size: 12px;
   padding: 8px;
@@ -210,14 +212,14 @@ body {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   font-size: 10px;
-  color: white;
+  color: #34415b;
 }
 .ticks {
   position: absolute;
   left: 26px;
   right: 0;
   bottom: 10px;
-  color: #edf1f7;
+  color: #34415b;
   font-size: 9px;
 }
 .ticks span {
@@ -241,16 +243,16 @@ body {
   height: 128px;
   border-radius: 8px;
   padding: 16px;
-  color: #172233;
+  color: #ffffff;
 }
 .prospects {
-  background: #6e7a8a;
+  background: linear-gradient(120deg, #078bc4, #20b6df);
 }
 .leads {
-  background: #909bab;
+  background: linear-gradient(120deg, #168a4c, #43b83d);
 }
 .customers {
-  background: #bdc6d1;
+  background: linear-gradient(120deg, #c73c60, #eb655d);
 }
 .card-head,
 .card-head > div {
@@ -273,7 +275,7 @@ body {
   display: grid;
   place-items: center;
   border-radius: 4px;
-  background: #52607470;
+  background: #17174855;
   color: #e3e8ef;
   font-size: 17px;
 }
@@ -287,7 +289,7 @@ body {
 .progress {
   height: 12px;
   border-radius: 8px;
-  background: #4b596b;
+  background: #16194370;
   overflow: hidden;
 }
 .progress span {
@@ -315,8 +317,8 @@ body {
   border-radius: 10px;
   background: linear-gradient(
     to right,
-    #bdc6d1 0 var(--value),
-    #4b596b var(--value) 100%
+    #ee579a 0 var(--value),
+    #d6e8aa var(--value) 100%
   );
   cursor: pointer;
 }
@@ -324,14 +326,14 @@ body {
   appearance: none;
   width: 29px;
   height: 29px;
-  border: 4px solid #b2bdcb;
+  border: 4px solid #f385b8;
   border-radius: 50%;
   background: #fff;
 }
 .sliders input::-moz-range-thumb {
   width: 21px;
   height: 21px;
-  border: 4px solid #b2bdcb;
+  border: 4px solid #f385b8;
   border-radius: 50%;
   background: #fff;
 }
@@ -351,15 +353,7 @@ body {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  .ticks span::before {
-  content: "";
-  position: absolute;
-  bottom: calc(100% + 1px);
-  left: 50%;
-  height: 5px;
-  border-left: 1px solid #aeb8c6;
-}
-.cards {
+  .cards {
     grid-template-columns: repeat(3, 1fr);
   }
   .card {
@@ -399,15 +393,7 @@ body {
   .overview {
     padding: 20px;
   }
-  .ticks span::before {
-  content: "";
-  position: absolute;
-  bottom: calc(100% + 1px);
-  left: 50%;
-  height: 5px;
-  border-left: 1px solid #aeb8c6;
-}
-.cards {
+  .cards {
     grid-template-columns: 1fr;
   }
   .card {
@@ -433,15 +419,15 @@ body {
   align-items: center;
   height: 46px;
   padding: 0 14px;
-  border: 1px solid #48566b;
+  border: 2px solid #92d8d1;
   border-radius: 8px;
-  background: #293547;
-  color: #f2f4f8;
+  background: #f2fffc;
+  color: #25314b;
   font-size: 14px;
   font-weight: normal;
 }
 .date-field:focus-within {
-  border-color: #aab8ca;
+  border-color: #ed4896;
 }
 .date-display {
   pointer-events: none;
