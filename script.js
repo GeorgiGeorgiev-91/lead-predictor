@@ -251,13 +251,40 @@ function update() {
 
   for (let i = 0; i * niceStep <= chartMaximum; i++) {
     const tick = document.createElement("span");
-    tick.textContent = (niceStep * i).toLocaleString($("language").value) + " " + t.people;
-    tick.style.left = `${((niceStep * i) / chartMaximum) * 100}%`;
+    const label = document.createElement("span");
+    const value = niceStep * i;
+
+    tick.className = "tick";
+    tick.style.left = `${(value / chartMaximum) * 100}%`;
+    label.className = "tick-label";
+    label.textContent = new Intl.NumberFormat($("language").value, {
+      notation: "compact",
+      maximumFractionDigits: 1,
+    }).format(value) + " " + t.people;
+    label.title = value.toLocaleString($("language").value) + " " + t.people;
+    tick.append(label);
     ticks.append(tick);
   }
 
   chart.append(ticks);
+
+  // Keep labels within the plot and skip labels that would overlap.
+  const axisWidth = ticks.clientWidth;
+  let previousRight = -Infinity;
+  for (const tick of ticks.children) {
+    const label = tick.firstElementChild;
+    const labelWidth = label.offsetWidth;
+    const position = tick.offsetLeft;
+    const left = Math.max(0, Math.min(position - labelWidth / 2, axisWidth - labelWidth));
+    label.style.left = `${left - position}px`;
+    if (left < previousRight + 6) {
+      label.style.visibility = "hidden";
+    } else {
+      previousRight = left + labelWidth;
+    }
+  }
 }
 
 fields.forEach((id) => $(id).addEventListener("input", update));
+window.addEventListener("resize", update);
 update();
